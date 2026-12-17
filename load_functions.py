@@ -1,5 +1,5 @@
 """"
-Loading function for Shelf-BENCH: trainloader, valloader, models loaded, optimisers and schedulers
+Loading function for Shelf-Bench: trainloader, valloader, models loaded, optimisers and schedulers
 
 """
 

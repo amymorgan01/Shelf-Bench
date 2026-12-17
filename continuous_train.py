@@ -1,4 +1,4 @@
-"""Main Train file for Shelf-BENCH, including HYDRA IMPLEMENTATION and wandb logging.
+"""Main Train file for Shelf-Bench, including HYDRA IMPLEMENTATION and wandb logging.
 
 To run all models: uv run continuous_train.py -m model.name=Unet,FPN,ViT,DeepLabV3 other parameters...
 
@@ -18,6 +18,7 @@ import wandb
 import hydra
 import logging
 from omegaconf import DictConfig
+from paths import ROOT_GWS
 from misc_functions import set_seed, init_wandb, save_model
 from load_functions import (
     get_data_loaders,
@@ -42,7 +43,7 @@ log = logging.getLogger(__name__)
 print(f"CUDA_VISIBLE_DEVICES: {os.environ.get('CUDA_VISIBLE_DEVICES', 'Not set')}")
 
 # ── Base directory for all sweep model outputs ──────────────────────────────
-SWEEP_BASE_SAVE_DIR = "/gws/nopw/j04/iecdt/amorgan/benchmark_data_CB/model_outputs/wandb_sweeps"
+SWEEP_BASE_SAVE_DIR = str(ROOT_GWS / "benchmark_data_CB" / "model_outputs" / "wandb_sweeps")
 
 # continuous wandb training from previous runs
 # model_run_ids = {
@@ -488,7 +489,7 @@ old version, pre wandb sweeps
 
 
 
-# """Main Train file for Shelf-BENCH, including HYDRA IMPLEMENTATION and wandb logging.
+# """Main Train file for Shelf-Bench, including HYDRA IMPLEMENTATION and wandb logging.
 
 # To run all models: uv run continuous_train.py -m model.name=Unet,FPN,ViT,DeepLabV3 other parameters...
 

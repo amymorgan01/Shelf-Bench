@@ -1,5 +1,5 @@
 """
-sweep_train.py — W&B Sweep entry point for Shelf-BENCH.
+sweep_train.py — W&B Sweep entry point for Shelf-Bench.
 1. Register the sweep with W&B (run once — gives you a SWEEP_ID)
 wandb sweep sweep_config.yaml --project SET_PROJECT_NAME
 2. Start an agent on each node/GPU
@@ -84,7 +84,7 @@ def train():
     """Single sweep run — called once per agent trial."""
 
     cfg = load_base_config("conf/config.yaml")
-    run = wandb.init(project="ice_bench_seg_sweep")
+    run = wandb.init(project=os.environ.get("WANDB_PROJECT", "shelf_bench_seg_sweep"))
     cfg = override_cfg_with_sweep(cfg)
 
     

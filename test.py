@@ -1,5 +1,5 @@
 """ 
-    Test file for Shelf-BENCH trained models
+    Test file for Shelf-Bench trained models
     Evaluates 5 models (UNet, FPN, DeepLabV3, ViT, DinoV3)   
 """
 
@@ -296,7 +296,7 @@ def run_testing(cfg, class_names=["Ocean", "Ice"]):
     }
     
     # test dataset loading
-    parent_dir = ROOT_GWS / "benchmark_data_CB" / "ICE-BENCH"
+    parent_dir = ROOT_GWS / "benchmark_data_CB" / "Shelf-Bench"
     test_datasets = IceDataset.create_test_datasets(parent_dir)
     test_dataset = list(test_datasets.values())[0]
     

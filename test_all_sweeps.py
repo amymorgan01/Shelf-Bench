@@ -1,5 +1,5 @@
 """
-test_all_sweeps.py — Evaluate the best W&B sweep models for Shelf-BENCH.
+test_all_sweeps.py — Evaluate the best W&B sweep models for Shelf-Bench.
 
 Output CSVs (written to ROOT_LOCAL/visualisation_panels/):
     sweep_selected_models.csv     — the selected checkpoints + val + test metrics
@@ -565,7 +565,7 @@ def run_sweep_testing(cfg, class_names: list[str] = CLASS_NAMES) -> None:
             f"{s['model_name']}"
         )
 
-    parent_dir    = ROOT_GWS / "benchmark_data_CB" / "ICE-BENCH"
+    parent_dir    = ROOT_GWS / "benchmark_data_CB" / "Shelf-Bench"
     test_datasets = IceDataset.create_test_datasets(parent_dir)
     test_dataset  = list(test_datasets.values())[0]
     log.info(f"\nTest dataset: {len(test_dataset)} samples")

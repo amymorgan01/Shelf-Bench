@@ -1,5 +1,5 @@
 """
-DinoV3 model for Shelf-BENCH: 
+DinoV3 model for Shelf-Bench:
 
 Model: ViT models pretrained on satellite dataset (SAT-493M) - all optical:
 ViT-L/16 distilled	300M	SAT-493M

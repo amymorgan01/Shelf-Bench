@@ -86,6 +86,47 @@ def calculate_iou_from_components(iou_components, num_classes, device):
     return class_ious.cpu().numpy(), mean_iou.item()
 
 
+def calculate_grouped_metrics(groups, num_classes, device):
+    """Calculate pooled (micro) and equal-group (macro) segmentation metrics.
+
+    ``groups`` contains one ``(targets, predictions)`` pair per scene. Pass
+    patches instead to obtain patch-wise macro metrics. For true scene-level
+    metrics, reconstruct/stitch each scene before passing it here.
+    """
+    pooled_cm = {k: torch.zeros(num_classes, device=device)
+                 for k in ("tp", "fp", "fn", "tn")}
+    pooled_iou = {k: torch.zeros(num_classes, device=device)
+                  for k in ("intersection", "union")}
+    per_group = []
+
+    for targets, predictions in groups:
+        cm = {k: torch.zeros(num_classes, device=device) for k in pooled_cm}
+        iou = {k: torch.zeros(num_classes, device=device) for k in pooled_iou}
+        accumulate_confusion_matrix(targets, predictions, num_classes, cm)
+        accumulate_iou_components(targets, predictions, num_classes, iou)
+        for key in pooled_cm:
+            pooled_cm[key] += cm[key]
+        for key in pooled_iou:
+            pooled_iou[key] += iou[key]
+        p, r, f = calculate_metrics_from_confusion_matrix(cm, num_classes, device)
+        j, _ = calculate_iou_from_components(iou, num_classes, device)
+        per_group.append((p, r, f, j))
+
+    if not per_group:
+        raise ValueError("groups must contain at least one pair")
+    micro_p, micro_r, micro_f = calculate_metrics_from_confusion_matrix(
+        pooled_cm, num_classes, device)
+    micro_iou, micro_miou = calculate_iou_from_components(
+        pooled_iou, num_classes, device)
+    macro = tuple(np.mean([v[i] for v in per_group], axis=0) for i in range(4))
+    return {
+        "micro": {"precision": micro_p, "recall": micro_r, "f1": micro_f,
+                  "iou": micro_iou, "mean_iou": micro_miou},
+        "macro": {"precision": macro[0], "recall": macro[1], "f1": macro[2],
+                  "iou": macro[3], "mean_iou": float(np.mean(macro[3]))},
+    }
+
+
 def evaluate_model(model_path, val_loader, device, cfg, log):
     """
     model evaluation function

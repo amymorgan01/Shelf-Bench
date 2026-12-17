@@ -246,7 +246,7 @@ for src,dst in plan:
     print("Renamed:", src, "->", final)
 
 if __name__ == "__main__":
-    base = ROOT_GWS / "benchmark_data_CB" / "ICE-BENCH"
+    base = ROOT_GWS / "benchmark_data_CB" / "Shelf-Bench"
     rename_everything(
         base,
         dry_run=False,

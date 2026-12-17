@@ -25,19 +25,12 @@ class IceDataset(Dataset):
         else:
             self.augment = augment
 
-        if mode == "test":
-            # Test data lives under ICE-BENCH/preprocessed_data/test
-            self.image_dir = os.path.join(
-                parent_dir, "preprocessed_data", "test", "images"
-            )
-            self.mask_dir = os.path.join(
-                parent_dir, "preprocessed_data", "test", "masks"
-            )
-
-        else:
-            # train/val
-            self.image_dir = os.path.join(parent_dir, mode, "images")
-            self.mask_dir = os.path.join(parent_dir, mode, "masks")
+        # Callers may pass either Shelf-Bench or its preprocessed_data directory.
+        data_root = Path(parent_dir)
+        if data_root.name != "preprocessed_data":
+            data_root = data_root / "preprocessed_data"
+        self.image_dir = str(data_root / mode / "images")
+        self.mask_dir = str(data_root / mode / "masks")
 
         # Verify directories exist
         if not os.path.exists(self.image_dir):
@@ -132,7 +125,10 @@ class IceDataset(Dataset):
         Create test dataset
         """
 
-        expected_test_dir = os.path.join(parent_dir, "preprocessed_data", "test")
+        data_root = Path(parent_dir)
+        if data_root.name != "preprocessed_data":
+            data_root = data_root / "preprocessed_data"
+        expected_test_dir = str(data_root / "test")
         expected_images_dir = os.path.join(expected_test_dir, "images")
         expected_masks_dir = os.path.join(expected_test_dir, "masks")
 

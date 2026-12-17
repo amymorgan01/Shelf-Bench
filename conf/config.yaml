@@ -11,9 +11,9 @@ paths:
 
 # Main configuration
 seed: 0
-name: "ice_bench_seg"
-save_dir: "/gws/ssde/j25b/iecdt/amorgan/benchmark_data_CB/model_outputs/"
-data_root: "/gws/ssde/j25b/iecdt/amorgan/benchmark_data_CB/preprocessed_data/train/images"
+name: "shelf_bench_seg"
+save_dir: "${paths.root_gws}/benchmark_data_CB/model_outputs/"
+data_root: "${data.parent_dir}/train/images"
 load_path: true
 use_wandb: true
 class_names: ["Ocean", "Ice"]
@@ -31,8 +31,8 @@ model:
   in_channels: 1
   classes: 2
   img_size: 256
-  pretrained_path: "/home/users/amorgan/benchmark_CB_AM/models/ViT-L_16.npz"
-  satellite_weights_path: "/home/users/amorgan/benchmark_CB_AM/models/dinov3_vitl16_pretrain_sat493m-eadcf0ff.pth"
+  pretrained_path: "${paths.root_local}/models/ViT-L_16.npz"
+  satellite_weights_path: "${paths.root_local}/models/dinov3_vitl16_pretrain_sat493m-eadcf0ff.pth"
   segmentation_head: "unet"  # "fcn", "unet", "fpn"
   freeze_backbone: true # trains the segmentation head only
 
@@ -56,4 +56,4 @@ early_stopping_metric: "val_loss"  # Can be "val_loss" or "val_iou"
 data:
   img_size: 256
   augmentation_prob: 0.5
-  parent_dir: "/gws/ssde/j25b/iecdt/amorgan/benchmark_data_CB/ICE-BENCH/preprocessed_data" #updated jan 2026 to include all scenes
+  parent_dir: "${paths.root_gws}/benchmark_data_CB/Shelf-Bench/preprocessed_data" #updated jan 2026 to include all scenes

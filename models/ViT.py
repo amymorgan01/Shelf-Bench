@@ -1,6 +1,6 @@
 """
 Vision transformer for SHELF-BENCH
-Using the model: /home/users/amorgan/benchmark_CB_AM/models/ViT-L_16.npz from imagenet21k pre-train + imagenet2012 fine-tuned models (roughly 1 GB)
+Using the model: <root_local>/models/ViT-L_16.npz from imagenet21k pre-train + imagenet2012 fine-tuned models (roughly 1 GB)
 downloaded via: wget https://storage.googleapis.com/vit_models/imagenet21k+imagenet2012/ViT-L_16.npz
 
 """
@@ -459,7 +459,7 @@ def create_vit_large_16(num_classes=2, img_size=256, use_pretrained=True, in_cha
 #     model = create_vit_large_16(
 #         num_classes=2,  # Adjust for your task
 #         img_size=256,
-#         pretrained_path="/home/users/amorgan/benchmark_CB_AM/models/ViT-L_16.npz"
+#         pretrained_path="<root_local>/models/ViT-L_16.npz"
 #     )
     
     # # Test forward pass

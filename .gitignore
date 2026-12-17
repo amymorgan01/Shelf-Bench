@@ -28,7 +28,6 @@ extents_2.ipynb
 find_best_model.ipynb
 mde_analysis.ipynb
 MDE_vis_2.py
-paths.py
 MDE_2.py
 visualisation_panels/
 load_model_check.py
@@ -41,3 +40,8 @@ test.ipynb
 training_curves.py
 wandb/
 timing_results/
+mde_scene_tif_results_v4/
+mask_cache/
+MDE_JF_AM/
+mde_results_100926_6/
+mde_results_011026/
