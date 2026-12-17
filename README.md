@@ -4,7 +4,7 @@
 
 *Shelf-Bench training and test scenes from Envisat, ERS, and Sentinel-1.*
 
-This repository contains code to preprocess SAR scenes, train segmentation models, and evaluate ice shelf fronts. [Download the dataset and model weights from Zenodo](https://zenodo.org/records/20430768).
+This repository contains code to preprocess SAR scenes, train 5 segmentation models, and evaluate ice shelf fronts through Mean distance error (MDE). [Download the dataset and model weights from Zenodo](https://zenodo.org/records/20430768).
 
 ## Install
 
@@ -23,8 +23,8 @@ Edit the two values under `paths:` in [`conf/config.yaml`](conf/config.yaml):
 
 ```yaml
 paths:
-  root_local: "/path/to/your/Shelf-Bench"  # this Git checkout
-  root_gws: "/path/to/your/data-storage"   # parent of benchmark_data_CB
+  root_local: "/path/to/your/Shelf-Bench" 
+  root_gws: "/path/to/your/data-storage"  
 ```
 
 `paths.py` reads this configuration from the checkout. Its `ROOT_LOCAL` is the checkout containing `paths.py`; `ROOT_GWS` comes from `paths.root_gws`. Python scripts should build paths from these values. Other config paths, including `data.parent_dir`, model weights, and output directories, derive from the same two roots.
@@ -43,7 +43,7 @@ Arrange the downloaded data so these directories exist:
 ```
 
 
-If you use the pretrained ViT or DinoV3 weights, put them in `<root_local>/models/` with the filenames specified by `conf/config.yaml`. To use the MDE sweep comparison, put the checkpoints at the relative `model_path` locations listed in [`conf/sweep_saved_models_table.csv`](conf/sweep_saved_models_table.csv), beneath `<root_gws>`.
+If you use the pretrained ViT or DinoV3 weights, put them in `<root_local>/models/` with the filenames specified by `conf/config.yaml`.
 
 ## Run
 
